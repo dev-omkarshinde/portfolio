@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omkar Shinde — CSE (Data Science) Student & Front-End Enthusiast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF8;
+    --ink:#14171A;
+    --muted:#57606A;
+    --accent:#2DA44E;
+    --accent-soft:#DAFBE1;
+    --line:#D8DEE4;
+    --term-bg:#0D1117;
+    --term-text:#C9D1D9;
+    --term-prompt:#7EE787;
+    --font-body:'Inter',-apple-system,sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+    --maxw:760px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+
+  /* ---------- Hero / terminal ---------- */
+  .hero{padding:64px 0 40px;}
+  .terminal{
+    background:var(--term-bg);
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 1px 0 rgba(0,0,0,0.04), 0 8px 24px rgba(20,23,26,0.12);
+  }
+  .term-bar{
+    display:flex;
+    align-items:center;
+    gap:7px;
+    padding:11px 14px;
+    background:#161B22;
+    border-bottom:1px solid #21262D;
+  }
+  .dot{width:11px;height:11px;border-radius:50%;}
+  .dot.red{background:#FF5F56;}
+  .dot.yellow{background:#FFBD2E;}
+  .dot.green{background:#27C93F;}
+  .term-title{
+    margin-left:8px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:#8B949E;
+  }
+  .term-body{
+    padding:24px 22px 28px;
+    font-family:var(--font-mono);
+    font-size:14.5px;
+    color:var(--term-text);
+  }
+  .term-line{margin:0 0 6px;white-space:pre-wrap;}
+  .prompt{color:var(--term-prompt);}
+  .term-out{color:#E6EDF3;font-weight:500;}
+  .term-sub{color:#8B949E;}
+  .typed{
+    display:inline-block;
+    overflow:hidden;
+    white-space:nowrap;
+    border-right:2px solid var(--term-prompt);
+    animation:typing 1.8s steps(28,end) 1, blink 0.85s step-end infinite;
+    max-width:28ch;
+    vertical-align:bottom;
+  }
+  @keyframes typing{from{max-width:0;}to{max-width:28ch;}}
+  @keyframes blink{50%{border-color:transparent;}}
+
+  .hero-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:18px;
+  }
+  .btn{
+    font-family:var(--font-body);
+    font-size:14px;
+    font-weight:600;
+    padding:9px 16px;
+    border-radius:6px;
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--ink);
+    cursor:pointer;
+    transition:transform .12s ease, border-color .12s ease;
+  }
+  .btn:hover{border-color:var(--accent);transform:translateY(-1px);text-decoration:none;}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+  .btn.primary:hover{background:#2A9647;}
+
+  /* ---------- Sections ---------- */
+  section{padding:36px 0;border-top:1px solid var(--line);}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--accent);
+    background:var(--accent-soft);
+    display:inline-block;
+    padding:3px 9px;
+    border-radius:5px;
+    margin-bottom:14px;
+  }
+  h2{font-size:15px;letter-spacing:.02em;margin:0 0 4px;display:none;}
+  p.body{margin:0;color:var(--ink);font-size:15.5px;}
+  p.body + p.body{margin-top:10px;}
+
+  /* skills */
+  .skill-group{margin-bottom:16px;}
+  .skill-group:last-child{margin-bottom:0;}
+  .skill-label{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--muted);
+    margin:0 0 8px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    font-family:var(--font-mono);
+    font-size:13px;
+    padding:5px 11px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    color:var(--ink);
+    background:#fff;
+  }
+
+  /* commit log */
+  .commit{
+    display:flex;
+    gap:14px;
+    padding:14px 0;
+    border-top:1px solid var(--line);
+  }
+  .commit:first-child{border-top:none;padding-top:0;}
+  .commit-dot{
+    flex:none;
+    width:10px;height:10px;
+    margin-top:6px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .commit-msg{font-weight:600;font-size:15px;margin:0 0 2px;}
+  .commit-meta{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--muted);
+    margin:0;
+  }
+
+  /* certifications */
+  .cert-list{list-style:none;margin:0;padding:0;}
+  .cert-item{
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px;
+    padding:11px 0;
+    border-top:1px solid var(--line);
+    font-size:15px;
+  }
+  .cert-item:first-child{border-top:none;}
+  .cert-tag{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+
+  /* footer */
+  footer{padding:36px 0 56px;}
+  .contact-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+    font-family:var(--font-mono);
+    font-size:14px;
+    margin-bottom:18px;
+  }
+  .fineprint{font-size:12.5px;color:var(--muted);}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .typed{animation:none;border-right:none;max-width:none;overflow:visible;}
+  }
+
+  @media (max-width:480px){
+    .hero{padding:40px 0 28px;}
+    .term-body{font-size:13px;padding:20px 16px 24px;}
+    .typed{max-width:none;animation:none;border-right:none;white-space:normal;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="terminal">
+        <div class="term-bar">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="term-title">omkar@nagpur — zsh</span>
+        </div>
+        <div class="term-body">
+          <p class="term-line"><span class="prompt">$</span> <span class="typed">whoami</span></p>
+          <p class="term-line term-out">Omkar Shinde — CSE (Data Science) student</p>
+          <p class="term-line term-sub">Front-end enthusiast · Community builder · Nagpur, India</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="mailto:shindeomkarvenkatrao@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/omkarshindecse" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/dev-omkarshinde" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section>
+      <span class="eyebrow">$ cat about.md</span>
+      <h2>About</h2>
+      <p class="body">I'm a first-year Computer Science (Data Science) student building my foundation in programming, data structures, and front-end web development. Alongside coursework, I run a community that helps fellow students get started with coding — from their first line of code to their first project.</p>
+      <p class="body">As a Google Student Ambassador, I focus on making the start of a coding journey less intimidating: practical guidance, real conversations, and consistent support over flashy advice.</p>
+    </section>
+
+    <!-- SKILLS -->
+    <section>
+      <span class="eyebrow">$ ls skills/</span>
+      <h2>Skills</h2>
+      <div class="skill-group">
+        <p class="skill-label">languages/</p>
+        <div class="chips">
+          <span class="chip">C</span>
+          <span class="chip">C++</span>
+          <span class="chip">Java</span>
+          <span class="chip">Python</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-label">web/</p>
+        <div class="chips">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <p class="skill-label">tools-and-concepts/</p>
+        <div class="chips">
+          <span class="chip">SQL</span>
+          <span class="chip">Git &amp; GitHub</span>
+          <span class="chip">DSA</span>
+          <span class="chip">Data Science Fundamentals</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMUNITY IMPACT -->
+    <section>
+      <span class="eyebrow">$ git log --community</span>
+      <h2>Community Impact</h2>
+
+      <div class="commit">
+        <span class="commit-dot"></span>
+        <div>
+          <p class="commit-msg">Started a coding community for beginners</p>
+          <p class="commit-meta">50+ members · ongoing</p>
+        </div>
+      </div>
+
+      <div class="commit">
+        <span class="commit-dot"></span>
+        <div>
+          <p class="commit-msg">Mentored students one-on-one</p>
+          <p class="commit-meta">20+ students guided on coding & career paths</p>
+        </div>
+      </div>
+
+      <div class="commit">
+        <span class="commit-dot"></span>
+        <div>
+          <p class="commit-msg">A mentee landed a remote Front-End Developer role</p>
+          <p class="commit-meta">first placement from the community</p>
+        </div>
+      </div>
+
+      <div class="commit">
+        <span class="commit-dot"></span>
+        <div>
+          <p class="commit-msg">Selected as a Google Student Ambassador</p>
+          <p class="commit-meta">May 2026 · ongoing</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section>
+      <span class="eyebrow">$ ls certifications/</span>
+      <h2>Certifications & Workshops</h2>
+      <ul class="cert-list">
+        <li class="cert-item"><span>AI Testing Automation</span><span class="cert-tag">GeeksforGeeks</span></li>
+        <li class="cert-item"><span>AI Webinar</span><span class="cert-tag">GeeksforGeeks</span></li>
+        <li class="cert-item"><span>Power BI Micro-Course</span><span class="cert-tag">Certification</span></li>
+        <li class="cert-item"><span>Hackathon Participation</span><span class="cert-tag">College Hackathon</span></li>
+      </ul>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <span class="eyebrow">$ contact --info</span>
+      <div class="contact-row">
+        <a href="mailto:shindeomkarvenkatrao@gmail.com">shindeomkarvenkatrao@gmail.com</a>
+        <a href="https://www.linkedin.com/in/omkarshindecse" target="_blank" rel="noopener">linkedin.com/in/omkarshindecse</a>
+        <a href="https://github.com/dev-omkarshinde" target="_blank" rel="noopener">github.com/dev-omkarshinde</a>
+      </div>
+      <p class="fineprint">Built with HTML & CSS, hosted on GitHub Pages.</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
